@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rezajavan.github.io/sitemap.xml
