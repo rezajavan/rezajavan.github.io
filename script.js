@@ -5,14 +5,14 @@
   const root = document.documentElement;
   let stored;
   try { stored = localStorage.getItem('rj-theme'); } catch {}
-  if (stored === 'light' || stored === 'dark') root.dataset.theme = stored;
+  root.dataset.theme = (stored === 'light' || stored === 'dark') ? stored : 'light';
   if (button) {
     button.hidden = false;
-    const sync = () => button.setAttribute('aria-pressed', String((root.dataset.theme || (media.matches ? 'dark' : 'light')) === 'dark'));
+    const sync = () => button.setAttribute('aria-pressed', String((root.dataset.theme || 'light') === 'dark'));
     sync();
     media.addEventListener?.('change', sync);
     button.addEventListener('click', () => {
-      const current = root.dataset.theme || (media.matches ? 'dark' : 'light');
+      const current = root.dataset.theme || 'light';
       root.dataset.theme = current === 'dark' ? 'light' : 'dark';
       try { localStorage.setItem('rj-theme', root.dataset.theme); } catch {}
       sync();
